@@ -1,0 +1,21 @@
+{
+  "title": "每日减脂与训练看板",
+  "subtitle": "教练共享 · 每日运动与饮食数据",
+  "spreadsheetId": "1NZTMJgtNCBsJbRTvmhYTUi_vAfy5aKQIMB7XMx0_77w",
+  "passcode": "2026",
+  "targets": {
+    "heightCm": 184,
+    "initialWeightKg": 80.0,
+    "bmrKcal": 1825,
+    "macroRatio": {
+      "carbs": 50,
+      "protein": 20,
+      "fat": 30
+    },
+    "restDayKcal": 1600,
+    "waterTargetL": 3.0,
+    "fiberTargetG": 25,
+    "plannedDeficitCapKcal": 400,
+    "monthlyLossTargetPct": [3, 5]
+  }
+}

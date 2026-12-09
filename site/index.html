@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <title>每日减脂与训练看板</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Lock Screen -->
+  <section id="lock-screen" class="lock-screen">
+    <div class="lock-card">
+      <div class="lock-badge">教练共享 · 私密加密看板</div>
+      <h1 id="lock-title">每日减脂与训练看板</h1>
+      <p id="lock-subtitle" class="lock-subtitle">输入访问口令解锁，或使用教练专属免密链接打开</p>
+      <form id="lock-form" class="lock-form">
+        <input id="passcode-input" class="lock-input" type="password" inputmode="text" placeholder="请输入访问口令" autocomplete="current-password" required>
+        <button id="unlock-btn" class="btn-primary" type="submit">解锁查看数据</button>
+      </form>
+      <p id="lock-error" class="lock-error" role="alert"></p>
+      <div id="lock-meta" class="lock-meta">正在读取同步状态...</div>
+    </div>
+  </section>
+
+  <!-- Main Dashboard -->
+  <div id="app-shell" class="hidden">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <div class="brand-title-row">
+            <h1 id="app-title" class="brand-title">每日减脂与训练看板</h1>
+            <span id="sync-badge" class="sync-pill tnum">已同步</span>
+          </div>
+          <div id="app-subtitle" class="brand-sub">教练共享 · 每日运动与饮食数据</div>
+        </div>
+        <div class="topbar-actions">
+          <button id="btn-export-poster" class="btn-accent" type="button" title="生成今日汇报长图">
+            <span>导出长图</span>
+          </button>
+          <button id="btn-copy-link" class="btn-ghost" type="button" title="复制带免密口令的分享链接">
+            <span class="btn-label-hide-sm">复制教练免密链接</span>
+            <span class="btn-label-show-sm">免密链接</span>
+          </button>
+          <button id="btn-rules" class="btn-ghost" type="button">方案规则</button>
+          <button id="btn-theme" class="btn-ghost" type="button" aria-label="切换深浅色模式">深色模式</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <div class="tabs-wrap">
+        <nav class="segmented-tabs" role="tablist" aria-label="视图切换">
+          <button class="seg-tab active" data-tab="daily" role="tab" aria-selected="true" type="button">每日详情</button>
+          <button class="seg-tab" data-tab="trends" role="tab" aria-selected="false" type="button">趋势分析</button>
+          <button class="seg-tab" data-tab="weekly" role="tab" aria-selected="false" type="button">周报对比</button>
+        </nav>
+        <div id="top-milestone-pill" class="day-badges"></div>
+      </div>
+
+      <!-- Tab 1: Daily Detail -->
+      <section id="tab-daily" class="tab-panel"></section>
+
+      <!-- Tab 2: Trends -->
+      <section id="tab-trends" class="tab-panel hidden"></section>
+
+      <!-- Tab 3: Weekly Compare -->
+      <section id="tab-weekly" class="tab-panel hidden"></section>
+    </main>
+  </div>
+
+  <!-- Rules Modal -->
+  <div id="rules-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="rules-modal-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="rules-modal-title">减脂方案核心规则</h3>
+        <button id="close-rules-modal" class="btn-ghost" type="button">关闭</button>
+      </div>
+      <div class="modal-body">
+        <ol id="rules-list" class="rules-list"></ol>
+      </div>
+    </div>
+  </div>
+
+  <!-- Poster Modal -->
+  <div id="poster-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="poster-modal-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="poster-modal-title">今日汇报长图预览</h3>
+        <button id="close-poster-modal" class="btn-ghost" type="button">关闭</button>
+      </div>
+      <div class="modal-body">
+        <div class="poster-actions">
+          <span class="card-sub">微信内可长按下方图片保存或直接转发给教练</span>
+          <a id="download-poster-link" class="btn-accent" download="daily-report.png" href="#">下载高清长图</a>
+        </div>
+        <img id="poster-preview-img" class="poster-preview-img" alt="每日汇报长图">
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="crypto.js"></script>
+  <script src="charts.js"></script>
+  <script src="poster.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
