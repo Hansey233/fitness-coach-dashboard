@@ -1,11 +1,6 @@
 name: Sync Google Sheet & Deploy Dashboard
 
 on:
-  schedule:
-    # 北京时间 09:00, 12:30, 21:30 (UTC+8)
-    - cron: "0 1 * * *"
-    - cron: "30 4 * * *"
-    - cron: "30 13 * * *"
   workflow_dispatch:
 
 permissions:
