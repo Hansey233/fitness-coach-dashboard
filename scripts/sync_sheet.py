@@ -138,7 +138,7 @@ def parse_num(val: Any) -> float | None:
 def round_opt(val: float | None, digits: int = 1) -> float | int | None:
     if val is None:
         return None
-    r = round(val, digits)
+    r = round(float(val), digits)
     if digits == 0 or r.is_integer():
         return int(r)
     return r
